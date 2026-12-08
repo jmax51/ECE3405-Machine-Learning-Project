@@ -1,0 +1,20 @@
+Davis_6y clf seed 0 done
+Davis_6y clf seed 1 done
+Davis_6y clf seed 2 done
+Davis_6y reg seed 0 done
+Davis_6y reg seed 1 done
+Davis_6y reg seed 2 done
+Amherst_3y clf seed 0 done
+Amherst_3y clf seed 1 done
+Amherst_3y clf seed 2 done
+Amherst_3y reg seed 0 done
+Amherst_3y reg seed 1 done
+Amherst_3y reg seed 2 done
+Traceback (most recent call last):
+  File "/home/claude/proj/pv-ml/src/p3_dimred.py", line 247, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/proj/pv-ml/src/p3_dimred.py", line 223, in main
+    idx = np.random.default_rng(0).choice(len(Xte), 3000, replace=False)
+  File "numpy/random/_generator.pyx", line 925, in numpy.random._generator.Generator.choice
+ValueError: Cannot take a larger sample than population when replace is False

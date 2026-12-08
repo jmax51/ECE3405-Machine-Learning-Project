@@ -15,6 +15,7 @@ pip install -r requirements.txt          # Python 3.13, CPU only
 | 1 Classification | `python src/p1_classification.py` | `results/p1_*.csv`, `results/figures/p1_confusion_*.png` |
 | 2 Regression (tabular, ablation, cross-city) | `python src/p2_regression.py` (~45 min on 2 CPU cores) | `results/p2_summary.csv`, `p2_learning_curve.csv`, `figures/p2_pred_vs_truth.png`, `figures/p2_learning_curve.png` |
 | 2 Regression (sequence, K=12) | `python src/p2_sequence.py` (~25 min) | `results/p2_seq_summary.csv`, `figures/p2_seq_pred_vs_truth.png` |
+| 3 Dimension reduction | `python src/p3_dimred.py` (~30 min; `--viz-only` redraws t-SNE/UMAP) | `results/p3_intrinsic.csv`, `p3_downstream.csv`, `p3_trustworthiness.csv`, `figures/p3_*.png` |
 
 All shared code (loading, features, splits, metrics, torch MLP) is in `src/common.py`.
 
@@ -144,6 +145,61 @@ clear-sky irradiance, zenith and time at t+1; only intraday targets).
 - **Deep models:** trained directly they do worse than persistence in Davis. Residual learning is
   essential for them, cutting their RMSE by up to 29 %. LightGBM on the flattened window is still best
   at this data size.
+
+## Problem 3 — Dimension reduction → classification / regression
+Reducers: PCA, Kernel PCA (RBF, γ = 1/n_features, fit on a 3,000-row train subsample), Autoencoder,
+and β-VAE (PyTorch, 64-32-d encoder, mirrored decoder, β = 0.01). They are fit on the train split with
+labels never seen. Downstream models: sky classifier (strict features, 29 dims) and Output-Power regressor
+(static + lag features, 36 dims), each LogReg/Ridge and LightGBM. Cities: Davis 6y, Amherst 3y; seeds 0/1/2.
+
+**Choice of d.** The PCA explained-variance curve (`figures/p3_variance_reconstruction.png`) has only a
+weak elbow at d ≈ 3–4, then rises almost linearly. 90 % of the variance needs d = 15. The 13 one-hot
+cloud-type columns cause this: after standardization each sparse column carries a similar, nearly
+independent share of variance. d = 2/5/10 are the spec values, and d = 15 is the justified "90 % variance" choice.
+
+**Intrinsic quality** (Davis, regression features; test reconstruction MSE in standardized units,
+PCA/KPCA explained-variance ratio):
+
+| d | PCA MSE / EVR | Kernel PCA MSE / EVR | AE MSE | VAE MSE |
+|---|---|---|---|---|
+| 2 | 0.867 / 0.40 | 0.951 / 0.23 | 0.237 | 0.225 |
+| 5 | 0.718 / 0.59 | 0.857 / 0.37 | 0.113 | 0.107 |
+| 10 | 0.448 / 0.76 | 0.716 / 0.48 | 0.033 | 0.031 |
+| 15 | 0.092 / 0.90 | 0.527 / 0.56 | 0.015 | 0.014 |
+
+The nonlinear autoencoders reconstruct 4–14× better than PCA at the same d. Kernel PCA is worst: its
+pre-image approximation is learned from only 3,000 rows.
+
+**Downstream: LightGBM, reduced vs raw** (test mean over 3 seeds; full grid incl. LogReg/Ridge in
+`results/p3_downstream.csv`).
+
+| Task | raw | best d = 2 | best d = 5 | best d = 10 | best d = 15 |
+|---|---|---|---|---|---|
+| Davis sky (bal. acc) | **0.762** | 0.688 AE | 0.704 VAE | 0.733 PCA | 0.736 PCA |
+| Amherst sky (bal. acc) | 0.795 | 0.751 VAE | 0.794 VAE | 0.802 VAE | **0.806** PCA/VAE/KPCA |
+| Davis power (RMSE kW) | **12.17** | 18.94 PCA | 15.39 PCA | 14.69 PCA | 14.50 PCA |
+| Amherst power (RMSE kW) | **16.42** | 20.92 PCA | 19.26 PCA | 17.99 VAE | 17.61 VAE |
+
+**Findings.**
+- Compression hurts regression in every case. The raw model is 19 % (Davis) and 7 % (Amherst) better
+  than the best reduced one. Unsupervised reducers spread the variance budget over all inputs, but
+  Output Power depends mainly on two or three of them (GHI, lagged power). When those are mixed into
+  components with 30+ weakly relevant dimensions, the tree model loses its sharp splits.
+- For classification, compression is nearly free at d ≥ 10 and helps slightly in Amherst
+  (0.806 vs 0.795 at d = 15). Removing redundant, noisy inputs acts as regularization on the smaller
+  3-year training set.
+- At small d (2–5), AE and VAE beat PCA and KPCA downstream by up to 0.21 balanced accuracy
+  (Amherst, d = 2). At d ≥ 10 PCA catches up or wins. Better reconstruction does not mean better
+  downstream features. In Davis the AE reconstructs 6× better than PCA at d = 15 (0.015 vs 0.092), yet its
+  regression RMSE is no better.
+- Linear downstream models suffer most from nonlinear codes. Ridge on a 2-dim AE code gives 78 kW
+  RMSE, because the code is curved and a linear read-out cannot undo it.
+
+**Visualization** (`figures/p3_tsne_umap.png`). t-SNE and UMAP of 3,000 test rows have trustworthiness
+0.99–0.997, so the 2-D maps preserve local neighbourhoods well. The maps split into discrete islands,
+one per cloud-type code (the one-hot columns dominate distances). Clear-sky / High-power rows form the
+large connected regions. Overcast and Partly-cloudy rows mix within the same islands, the same confusion
+seen in Problem 1.
 
 ## AI assistance disclosure
 Code was written with Claude (Anthropic) as a coding assistant; all runs were executed and verified by the author.
