@@ -13,6 +13,8 @@ pip install -r requirements.txt          # Python 3.13, CPU only
 | Problem | Command | Outputs |
 |---|---|---|
 | 1 Classification | `python src/p1_classification.py` | `results/p1_*.csv`, `results/figures/p1_confusion_*.png` |
+| 2 Regression (tabular, ablation, cross-city) | `python src/p2_regression.py` (~45 min on 2 CPU cores) | `results/p2_summary.csv`, `p2_learning_curve.csv`, `figures/p2_pred_vs_truth.png`, `figures/p2_learning_curve.png` |
+| 2 Regression (sequence, K=12) | `python src/p2_sequence.py` (~25 min) | `results/p2_seq_summary.csv`, `figures/p2_seq_pred_vs_truth.png` |
 
 All shared code (loading, features, splits, metrics, torch MLP) is in `src/common.py`.
 
@@ -62,6 +64,86 @@ Full tables: `results/p1_summary.csv` (all models, mean ± std), `results/p1_per
   other sites), so cloud-driven swings in power often cross the tercile cuts (29.7 / 89.1 kW). It also
   has only ~2.4 years of training data, and its test period (late May–Dec 2020) is half a seasonal
   cycle.
+
+## Problem 2 — Supervised regression (Output Power, kW)
+Models: GHI-only linear (physics-style baseline), Ridge, kNN, Random Forest, LightGBM, XGBoost,
+MLP (PyTorch). Target scaled by the city's train-split max power. nRMSE = RMSE / train-split max power.
+All numbers are test-set mean ± std over seeds 0/1/2.
+
+**Same-city (chronological 80/20).** `static` uses the 21 inputs (engineered). `+lag` adds Output Power
+at t-1 and t-2 from the same day; those rows exclude each day's first 2 samples.
+
+| City | best static | nRMSE | best static+lag | nRMSE | GHI-linear baseline |
+|---|---|---|---|---|---|
+| Davis 6y | LightGBM 14.96 ± 0.00 | 5.7 % | XGBoost 12.12 ± 0.04 | 4.6 % | 17.19 |
+| Amherst 3y | Random Forest 20.08 ± 0.02 | 15.2 % | Random Forest 15.65 ± 0.02 | 11.9 % | 22.54 |
+| Huron 6y | LightGBM 3.81 ± 0.01 | 4.9 % | LightGBM 3.23 ± 0.00 | 4.2 % | 5.80 |
+| La Jolla 6y | Random Forest 5.41 ± 0.01 | 7.5 % | Random Forest 4.22 ± 0.00 | 5.8 % | 6.95 |
+| Santa Barbara 6y | LightGBM 8.99 ± 0.08 | 11.7 % | Random Forest 3.64 ± 0.01 | 4.7 % | 11.84 |
+
+Gradient-boosted trees and Random Forest win everywhere. The MLP is within 1–13 % of the best, but it is the
+best static model for none of the cities.
+
+**Why Santa Barbara and Amherst are hard.** Satellite GHI tracks measured power much less closely there:
+corr(P, GHI) is 0.75 in Santa Barbara and 0.80 in Amherst, against 0.97 in Davis. In Amherst, 17 % of
+satellite-"clear" rows (k > 0.9) produce < 40 % of capacity. The scatter plot shows a column of true 0 kW
+points predicted at ~90–100 kW, which looks like outages or snow on the panels. Clear-sky
+output per W/m² is stable from year to year in every city, so this is not array degradation. It is a gap
+between the satellite estimate and the local sky. Lagged power fills that gap: Santa Barbara falls from
+11.7 % to 4.7 % nRMSE.
+
+**3-year vs 6-year history** (identical test rows: 2016-05-26 .. 2016-12-31; 3y trains on 2014→, 6y on 2011→).
+
+| City | LightGBM 3y → 6y | XGBoost 3y → 6y | MLP 3y → 6y | Ridge 3y → 6y |
+|---|---|---|---|---|
+| Davis | 11.74 → 11.62 | 11.80 → 11.65 | 12.87 → 11.87 | 13.13 → 13.89 |
+| Huron | 3.12 → 3.06 | 3.22 → 3.15 | 3.14 → 3.23 | 3.47 → 3.66 |
+| La Jolla | 5.54 → 5.48 | 5.51 → 5.49 | 5.55 → 5.55 | 6.28 → 6.29 |
+| Santa Barbara | 8.61 → 9.92 | 8.51 → 10.09 | 9.28 → 10.80 | 8.81 → 9.65 |
+
+More history helps flexible models slightly (1–2 %). The MLP gains the most (−8 % in Davis), which
+matches the learning curve. It does not help the linear model, and it hurts in Santa Barbara, where
+older years seem to follow a different power-vs-satellite relationship.
+
+**Learning curve** (`figures/p2_learning_curve.png`, Davis). Ridge saturates at ~2k samples. LightGBM
+overtakes it from ~4k samples. The MLP needs ~4k samples to stop being much worse and keeps improving to
+the full 19k.
+
+**Cross-city zero-shot** (train on Davis 6y; test on each target's test split; per-city input
+standardization; target as a fraction of capacity).
+
+| Target | best zero-shot | nRMSE | same-city best (static) | nRMSE |
+|---|---|---|---|---|
+| Huron | Random Forest 6.99 | 9.1 % | 3.81 | 4.9 % |
+| La Jolla | Ridge 8.60 / GHI-linear 8.61 | 11.9 % | 5.41 | 7.5 % |
+| Santa Barbara | kNN 11.72 | 15.3 % | 8.99 | 11.7 % |
+| Amherst | LightGBM 28.30 | 21.4 % | 20.08 | 15.2 % |
+
+Zero-shot error is 1.3–1.9× the same-city error. The GHI-only linear model is nearly as good as anything
+else across cities. Complex models mostly learn Davis-specific mappings (its climate, albedo, array
+response), and these do not transfer. That motivates Problem 5.
+
+**Sequence variant: 30-min-ahead forecast** (window K = 12 past steps of all features + power; known-ahead
+clear-sky irradiance, zenith and time at t+1; only intraday targets).
+"+resid" means the model learns the correction to smart persistence P(t)·CS-GHI(t+1)/CS-GHI(t).
+
+| Model | Davis RMSE | nRMSE | Amherst RMSE | nRMSE |
+|---|---|---|---|---|
+| Persistence | 17.84 | 6.79 % | 19.02 | 14.41 % |
+| Smart persistence | 14.76 | 5.61 % | 18.42 | 13.95 % |
+| Ridge (+resid) | 14.59 | 5.55 % | 14.57 | 11.04 % |
+| **LightGBM** (+resid / direct) | **14.48 ± 0.02** | **5.51 %** | **13.92 ± 0.01** (direct) | **10.54 %** |
+| LSTM direct → +resid | 19.30 → 15.36 | 7.34 → 5.84 % | 15.74 → 14.28 | 11.92 → 10.81 % |
+| GRU direct → +resid | 18.25 → 15.42 | 6.94 → 5.87 % | 15.55 → 14.18 | 11.78 → 10.75 % |
+| TCN direct → +resid | 20.76 → 14.82 | 7.90 → 5.64 % | 15.61 → 16.14 | 11.83 → 12.23 % |
+| Transformer direct → +resid | 19.13 → 15.32 | 7.28 → 5.83 % | 16.52 → 15.75 | 12.52 → 11.93 % |
+
+- **Davis:** sunny, so smart persistence is already strong, and the best model improves on it by only
+  2 %. The remaining errors are sudden cloud arrivals that past data cannot predict.
+- **Amherst:** variable weather, so models beat smart persistence by 24 %.
+- **Deep models:** trained directly they do worse than persistence in Davis. Residual learning is
+  essential for them, cutting their RMSE by up to 29 %. LightGBM on the flattened window is still best
+  at this data size.
 
 ## AI assistance disclosure
 Code was written with Claude (Anthropic) as a coding assistant; all runs were executed and verified by the author.

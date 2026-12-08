@@ -1,0 +1,39 @@
+Davis_6y: train 17525  test 4385  window (12, 36)
+  seed 0 done in 196s
+  seed 1 done in 198s
+  seed 2 done in 219s
+Amherst_3y: train 8754  test 2192  window (12, 36)
+  seed 0 done in 122s
+  seed 1 done in 140s
+  seed 2 done in 141s
+          city                          model  ...  MAE_mean  nRMSE_mean
+0     Davis_6y                    Persistence  ...    12.800       0.068
+1     Davis_6y              Smart persistence  ...     7.305       0.056
+2     Davis_6y            Ridge (flat window)  ...     8.519       0.056
+3     Davis_6y         LightGBM (flat window)  ...     8.010       0.056
+4     Davis_6y                           LSTM  ...    11.423       0.073
+5     Davis_6y                            GRU  ...    10.744       0.069
+6     Davis_6y                            TCN  ...    13.186       0.079
+7     Davis_6y                    Transformer  ...    11.234       0.073
+8     Davis_6y     Ridge (flat window) +resid  ...     8.194       0.055
+9     Davis_6y  LightGBM (flat window) +resid  ...     7.683       0.055
+10    Davis_6y                    LSTM +resid  ...     8.493       0.058
+11    Davis_6y                     GRU +resid  ...     8.562       0.059
+12    Davis_6y                     TCN +resid  ...     7.877       0.056
+13    Davis_6y             Transformer +resid  ...     8.185       0.058
+14  Amherst_3y                    Persistence  ...    12.402       0.144
+15  Amherst_3y              Smart persistence  ...    11.384       0.140
+16  Amherst_3y            Ridge (flat window)  ...     9.969       0.111
+17  Amherst_3y         LightGBM (flat window)  ...     9.214       0.105
+18  Amherst_3y                           LSTM  ...    10.381       0.119
+19  Amherst_3y                            GRU  ...    10.418       0.118
+20  Amherst_3y                            TCN  ...    10.770       0.118
+21  Amherst_3y                    Transformer  ...    11.117       0.125
+22  Amherst_3y     Ridge (flat window) +resid  ...     9.864       0.110
+23  Amherst_3y  LightGBM (flat window) +resid  ...     9.148       0.106
+24  Amherst_3y                    LSTM +resid  ...     9.503       0.108
+25  Amherst_3y                     GRU +resid  ...     9.421       0.107
+26  Amherst_3y                     TCN +resid  ...    10.636       0.122
+27  Amherst_3y             Transformer +resid  ...    10.489       0.119
+
+[28 rows x 6 columns]
