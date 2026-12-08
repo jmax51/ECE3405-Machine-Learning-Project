@@ -1,0 +1,153 @@
+Davis_6y         sky_strict seed 0 done
+Davis_6y         sky_strict seed 1 done
+Davis_6y         sky_strict seed 2 done
+Davis_6y         sky_spec   seed 0 done
+Davis_6y         sky_spec   seed 1 done
+Davis_6y         sky_spec   seed 2 done
+Davis_6y         regime     seed 0 done
+Davis_6y         regime     seed 1 done
+Davis_6y         regime     seed 2 done
+Amherst_3y       sky_strict seed 0 done
+Amherst_3y       sky_strict seed 1 done
+Amherst_3y       sky_strict seed 2 done
+Amherst_3y       sky_spec   seed 0 done
+Amherst_3y       sky_spec   seed 1 done
+Amherst_3y       sky_spec   seed 2 done
+Amherst_3y       regime     seed 0 done
+Amherst_3y       regime     seed 1 done
+Amherst_3y       regime     seed 2 done
+Huron_6y         sky_strict seed 0 done
+Huron_6y         sky_strict seed 1 done
+Huron_6y         sky_strict seed 2 done
+Huron_6y         sky_spec   seed 0 done
+Huron_6y         sky_spec   seed 1 done
+Huron_6y         sky_spec   seed 2 done
+Huron_6y         regime     seed 0 done
+Huron_6y         regime     seed 1 done
+Huron_6y         regime     seed 2 done
+SantaBarbara_6y  sky_strict seed 0 done
+SantaBarbara_6y  sky_strict seed 1 done
+SantaBarbara_6y  sky_strict seed 2 done
+SantaBarbara_6y  sky_spec   seed 0 done
+SantaBarbara_6y  sky_spec   seed 1 done
+SantaBarbara_6y  sky_spec   seed 2 done
+SantaBarbara_6y  regime     seed 0 done
+SantaBarbara_6y  regime     seed 1 done
+SantaBarbara_6y  regime     seed 2 done
+LaJolla_6y       sky_strict seed 0 done
+LaJolla_6y       sky_strict seed 1 done
+LaJolla_6y       sky_strict seed 2 done
+LaJolla_6y       sky_spec   seed 0 done
+LaJolla_6y       sky_spec   seed 1 done
+LaJolla_6y       sky_spec   seed 2 done
+LaJolla_6y       regime     seed 0 done
+LaJolla_6y       regime     seed 1 done
+LaJolla_6y       regime     seed 2 done
+                city        task  ... macro_f1_mean  acc_mean
+0           Davis_6y  sky_strict  ...         0.713     0.829
+1           Davis_6y  sky_strict  ...         0.698     0.842
+2           Davis_6y  sky_strict  ...         0.716     0.831
+3           Davis_6y  sky_strict  ...         0.736     0.844
+4           Davis_6y  sky_strict  ...         0.735     0.845
+5           Davis_6y  sky_strict  ...         0.732     0.845
+6           Davis_6y  sky_strict  ...         0.726     0.836
+7           Davis_6y    sky_spec  ...         0.980     0.987
+8           Davis_6y    sky_spec  ...         0.828     0.908
+9           Davis_6y    sky_spec  ...         0.945     0.967
+10          Davis_6y    sky_spec  ...         0.978     0.984
+11          Davis_6y    sky_spec  ...         0.986     0.991
+12          Davis_6y    sky_spec  ...         0.989     0.993
+13          Davis_6y    sky_spec  ...         0.968     0.981
+14          Davis_6y      regime  ...         0.933     0.938
+15          Davis_6y      regime  ...         0.894     0.901
+16          Davis_6y      regime  ...         0.931     0.934
+17          Davis_6y      regime  ...         0.945     0.949
+18          Davis_6y      regime  ...         0.947     0.951
+19          Davis_6y      regime  ...         0.947     0.950
+20          Davis_6y      regime  ...         0.941     0.944
+21        Amherst_3y  sky_strict  ...         0.808     0.846
+22        Amherst_3y  sky_strict  ...         0.803     0.841
+23        Amherst_3y  sky_strict  ...         0.817     0.852
+24        Amherst_3y  sky_strict  ...         0.814     0.851
+25        Amherst_3y  sky_strict  ...         0.794     0.833
+26        Amherst_3y  sky_strict  ...         0.795     0.834
+27        Amherst_3y  sky_strict  ...         0.823     0.857
+28        Amherst_3y    sky_spec  ...         0.986     0.987
+29        Amherst_3y    sky_spec  ...         0.883     0.904
+30        Amherst_3y    sky_spec  ...         0.971     0.975
+31        Amherst_3y    sky_spec  ...         0.981     0.983
+32        Amherst_3y    sky_spec  ...         0.988     0.989
+33        Amherst_3y    sky_spec  ...         0.988     0.989
+34        Amherst_3y    sky_spec  ...         0.984     0.986
+35        Amherst_3y      regime  ...         0.738     0.734
+36        Amherst_3y      regime  ...         0.721     0.719
+37        Amherst_3y      regime  ...         0.748     0.742
+38        Amherst_3y      regime  ...         0.759     0.754
+39        Amherst_3y      regime  ...         0.753     0.748
+40        Amherst_3y      regime  ...         0.751     0.745
+41        Amherst_3y      regime  ...         0.752     0.747
+42          Huron_6y  sky_strict  ...         0.724     0.863
+43          Huron_6y  sky_strict  ...         0.659     0.876
+44          Huron_6y  sky_strict  ...         0.707     0.866
+45          Huron_6y  sky_strict  ...         0.706     0.879
+46          Huron_6y  sky_strict  ...         0.713     0.880
+47          Huron_6y  sky_strict  ...         0.700     0.878
+48          Huron_6y  sky_strict  ...         0.727     0.865
+49          Huron_6y    sky_spec  ...         0.978     0.987
+50          Huron_6y    sky_spec  ...         0.817     0.927
+51          Huron_6y    sky_spec  ...         0.932     0.966
+52          Huron_6y    sky_spec  ...         0.977     0.982
+53          Huron_6y    sky_spec  ...         0.993     0.995
+54          Huron_6y    sky_spec  ...         0.992     0.994
+55          Huron_6y    sky_spec  ...         0.958     0.976
+56          Huron_6y      regime  ...         0.907     0.907
+57          Huron_6y      regime  ...         0.870     0.869
+58          Huron_6y      regime  ...         0.909     0.909
+59          Huron_6y      regime  ...         0.911     0.911
+60          Huron_6y      regime  ...         0.915     0.915
+61          Huron_6y      regime  ...         0.915     0.915
+62          Huron_6y      regime  ...         0.914     0.914
+63   SantaBarbara_6y  sky_strict  ...         0.751     0.905
+64   SantaBarbara_6y  sky_strict  ...         0.706     0.903
+65   SantaBarbara_6y  sky_strict  ...         0.727     0.898
+66   SantaBarbara_6y  sky_strict  ...         0.765     0.913
+67   SantaBarbara_6y  sky_strict  ...         0.757     0.909
+68   SantaBarbara_6y  sky_strict  ...         0.759     0.911
+69   SantaBarbara_6y  sky_strict  ...         0.754     0.907
+70   SantaBarbara_6y    sky_spec  ...         0.974     0.984
+71   SantaBarbara_6y    sky_spec  ...         0.841     0.938
+72   SantaBarbara_6y    sky_spec  ...         0.938     0.969
+73   SantaBarbara_6y    sky_spec  ...         0.976     0.982
+74   SantaBarbara_6y    sky_spec  ...         0.991     0.993
+75   SantaBarbara_6y    sky_spec  ...         0.988     0.992
+76   SantaBarbara_6y    sky_spec  ...         0.972     0.985
+77   SantaBarbara_6y      regime  ...         0.754     0.752
+78   SantaBarbara_6y      regime  ...         0.750     0.756
+79   SantaBarbara_6y      regime  ...         0.800     0.805
+80   SantaBarbara_6y      regime  ...         0.846     0.846
+81   SantaBarbara_6y      regime  ...         0.854     0.854
+82   SantaBarbara_6y      regime  ...         0.853     0.853
+83   SantaBarbara_6y      regime  ...         0.826     0.828
+84        LaJolla_6y  sky_strict  ...         0.721     0.844
+85        LaJolla_6y  sky_strict  ...         0.715     0.870
+86        LaJolla_6y  sky_strict  ...         0.701     0.846
+87        LaJolla_6y  sky_strict  ...         0.748     0.875
+88        LaJolla_6y  sky_strict  ...         0.730     0.862
+89        LaJolla_6y  sky_strict  ...         0.727     0.862
+90        LaJolla_6y  sky_strict  ...         0.703     0.832
+91        LaJolla_6y    sky_spec  ...         0.976     0.986
+92        LaJolla_6y    sky_spec  ...         0.835     0.932
+93        LaJolla_6y    sky_spec  ...         0.937     0.964
+94        LaJolla_6y    sky_spec  ...         0.981     0.986
+95        LaJolla_6y    sky_spec  ...         0.991     0.993
+96        LaJolla_6y    sky_spec  ...         0.992     0.993
+97        LaJolla_6y    sky_spec  ...         0.970     0.983
+98        LaJolla_6y      regime  ...         0.802     0.799
+99        LaJolla_6y      regime  ...         0.804     0.802
+100       LaJolla_6y      regime  ...         0.825     0.825
+101       LaJolla_6y      regime  ...         0.836     0.834
+102       LaJolla_6y      regime  ...         0.834     0.833
+103       LaJolla_6y      regime  ...         0.831     0.831
+104       LaJolla_6y      regime  ...         0.827     0.826
+
+[105 rows x 7 columns]
