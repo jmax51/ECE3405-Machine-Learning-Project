@@ -1,0 +1,27 @@
+city,task,method,AUC_10-50%,metric
+Amherst_3y,clf,AE-pretrain MLP,0.804168409374206,macro-F1
+Amherst_3y,clf,Label spreading,0.7818688712524902,macro-F1
+Amherst_3y,clf,LightGBM,0.7950303405181026,macro-F1
+Amherst_3y,clf,LogReg,0.8062974017217558,macro-F1
+Amherst_3y,clf,MLP,0.8074242147185725,macro-F1
+Amherst_3y,clf,Mean Teacher MLP,0.8048090651105252,macro-F1
+Amherst_3y,clf,Self-training LightGBM,0.8038850195269545,macro-F1
+Amherst_3y,reg,AE-pretrain MLP,0.8367079732329197,1 - nRMSE
+Amherst_3y,reg,LightGBM,0.8403462132814701,1 - nRMSE
+Amherst_3y,reg,MLP,0.8377747943581162,1 - nRMSE
+Amherst_3y,reg,Mean Teacher MLP,0.8397538469080198,1 - nRMSE
+Amherst_3y,reg,Ridge,0.8385322535581886,1 - nRMSE
+Amherst_3y,reg,Self-training LightGBM,0.8419372682798959,1 - nRMSE
+Davis_6y,clf,AE-pretrain MLP,0.7245386080241006,macro-F1
+Davis_6y,clf,Label spreading,0.6599270600565652,macro-F1
+Davis_6y,clf,LightGBM,0.7295424407672991,macro-F1
+Davis_6y,clf,LogReg,0.7092543318463701,macro-F1
+Davis_6y,clf,MLP,0.7212651778497339,macro-F1
+Davis_6y,clf,Mean Teacher MLP,0.7183034530524798,macro-F1
+Davis_6y,clf,Self-training LightGBM,0.7330670421940167,macro-F1
+Davis_6y,reg,AE-pretrain MLP,0.9253545352084155,1 - nRMSE
+Davis_6y,reg,LightGBM,0.9403433422410801,1 - nRMSE
+Davis_6y,reg,MLP,0.9340859702077505,1 - nRMSE
+Davis_6y,reg,Mean Teacher MLP,0.9345083519492168,1 - nRMSE
+Davis_6y,reg,Ridge,0.935693527342543,1 - nRMSE
+Davis_6y,reg,Self-training LightGBM,0.9404129854280604,1 - nRMSE

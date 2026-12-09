@@ -16,6 +16,7 @@ pip install -r requirements.txt          # Python 3.13, CPU only
 | 2 Regression (tabular, ablation, cross-city) | `python src/p2_regression.py` (~45 min on 2 CPU cores) | `results/p2_summary.csv`, `p2_learning_curve.csv`, `figures/p2_pred_vs_truth.png`, `figures/p2_learning_curve.png` |
 | 2 Regression (sequence, K=12) | `python src/p2_sequence.py` (~25 min) | `results/p2_seq_summary.csv`, `figures/p2_seq_pred_vs_truth.png` |
 | 3 Dimension reduction | `python src/p3_dimred.py` (~30 min; `--viz-only` redraws t-SNE/UMAP) | `results/p3_intrinsic.csv`, `p3_downstream.csv`, `p3_trustworthiness.csv`, `figures/p3_*.png` |
+| 4 Semi-supervised | `python src/p4_semisupervised.py` (~10 min) | `results/p4_summary.csv`, `p4_gains.csv`, `p4_auc.csv`, `figures/p4_label_efficiency.png` |
 
 All shared code (loading, features, splits, metrics, torch MLP) is in `src/common.py`.
 
@@ -200,6 +201,51 @@ pre-image approximation is learned from only 3,000 rows.
 one per cloud-type code (the one-hot columns dominate distances). Clear-sky / High-power rows form the
 large connected regions. Overcast and Partly-cloudy rows mix within the same islands, the same confusion
 seen in Problem 1.
+
+## Problem 4 — Semi-supervised learning
+Two base tasks, chronological 80/20, Davis 6y and Amherst 3y:
+- **Regression:** Output Power from static features (no power lags, since lags are labels). Metric: nRMSE.
+- **Classification:** sky condition, strict features. Metric: macro-F1.
+
+For each seed, a random p ∈ {5, 10, 30, 50} % of the train rows keep their labels; the rest are used
+unlabeled. 10/30/50 % come from the spec, and 5 % is added to probe the low-label end. Testing is on the
+full test split.
+
+| SSL method | idea | compared with (same labels) |
+|---|---|---|
+| Self-training LightGBM | reg: 3 rounds, a 5-model bagged LightGBM pseudo-labels the 20 % most confident (lowest ensemble std) unlabeled rows each round. clf: pseudo-labels rows with p ≥ 0.9 | LightGBM |
+| Label spreading (clf) | kNN graph (k = 10) over labeled + unlabeled rows | LogReg |
+| Mean Teacher MLP | supervised loss + consistency to an EMA teacher on noise-perturbed unlabeled rows | MLP |
+| AE-pretrain MLP | denoising autoencoder pretrained on all train inputs, encoder fine-tuned on labeled rows | MLP |
+
+**Label-efficiency results** (`figures/p4_label_efficiency.png`; mean over 3 seeds):
+
+| Setting | metric | sup. LightGBM 10 % | Self-training 10 % | gain @10 % | sup. LightGBM 50 % | Self-training 50 % |
+|---|---|---|---|---|---|---|
+| Davis power | nRMSE | 6.15 % | 6.15 % | 0.00 ± 0.04 | 5.84 % | 5.82 % |
+| Amherst power | nRMSE | 16.57 % | **16.14 %** | **+0.43 ± 0.09** | 15.67 % | 15.69 % |
+| Davis sky | macro-F1 | 72.39 | **73.23** | **+0.84 ± 0.65** | 73.15 | 73.38 |
+| Amherst sky | macro-F1 | 78.33 | **79.54** | **+1.21 ± 0.43** | 79.48 | 80.05 |
+
+Gains (`p4_gains.csv`) are paired per seed, with positive = SSL better. At 10 % labels, self-training
+beats its supervised baseline in 3 of 4 settings and ties in the 4th. The gain shrinks as labels grow
+and is ~0 at 50 %. It also has the highest AUC of the label-efficiency curve (10–50 %) in 3 of 4
+settings (`p4_auc.csv`): Davis power 0.9404, Amherst power 0.8419, Davis sky 0.7331.
+
+**Why the gains are small, and the failure modes.**
+- Labels are not the bottleneck. 10 % of Davis is still ~1,900 rows, enough for a 30-feature LightGBM
+  to reach 6.15 % nRMSE vs 5.69 % with 100 % of labels (Problem 2). There is little room for unlabeled
+  data to add information. The largest relative gains are on the smaller Amherst set and at 5 %
+  (Amherst sky +1.63).
+- Label spreading hurts everywhere (−1 to −6 F1). Its cluster/smoothness assumption fails: Problem 3's
+  t-SNE shows Overcast and Partly-cloudy rows mixed inside the same cloud-type islands, so propagating
+  labels along the kNN graph spreads the majority label across class boundaries.
+- Mean Teacher and AE pretraining give mixed results, ±1 point. AE pretraining is unstable with few
+  labels: Davis power at 5–10 % reaches 0.20–0.23 nRMSE for seed 2 vs 0.06–0.10 for seeds 0/1, because
+  fine-tuning collapses from a poor starting point. That explains its large std.
+- Self-training is the one method that helps consistently. Its base learner (LightGBM) is already the
+  strongest model, and it only adopts pseudo-labels it is confident about. These likely come from the
+  same weather regimes as the labeled rows, so they add more examples without much label noise.
 
 ## AI assistance disclosure
 Code was written with Claude (Anthropic) as a coding assistant; all runs were executed and verified by the author.

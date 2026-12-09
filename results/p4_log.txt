@@ -1,0 +1,212 @@
+Davis_6y reg seed 0 p=0.05 (964 labels) 10s
+Davis_6y reg seed 0 p=0.10 (1928 labels) 9s
+Davis_6y reg seed 0 p=0.30 (5786 labels) 14s
+Davis_6y reg seed 0 p=0.50 (9644 labels) 18s
+Davis_6y reg seed 1 p=0.05 (964 labels) 10s
+Davis_6y reg seed 1 p=0.10 (1928 labels) 10s
+Davis_6y reg seed 1 p=0.30 (5786 labels) 14s
+Davis_6y reg seed 1 p=0.50 (9644 labels) 19s
+Davis_6y reg seed 2 p=0.05 (964 labels) 9s
+Davis_6y reg seed 2 p=0.10 (1928 labels) 9s
+Davis_6y reg seed 2 p=0.30 (5786 labels) 15s
+Davis_6y reg seed 2 p=0.50 (9644 labels) 18s
+Davis_6y clf seed 0 p=0.05 (964 labels) 11s
+Davis_6y clf seed 0 p=0.10 (1928 labels) 12s
+Davis_6y clf seed 0 p=0.30 (5786 labels) 16s
+Davis_6y clf seed 0 p=0.50 (9644 labels) 23s
+Davis_6y clf seed 1 p=0.05 (964 labels) 11s
+Davis_6y clf seed 1 p=0.10 (1928 labels) 11s
+Davis_6y clf seed 1 p=0.30 (5786 labels) 16s
+Davis_6y clf seed 1 p=0.50 (9644 labels) 16s
+Davis_6y clf seed 2 p=0.05 (964 labels) 10s
+Davis_6y clf seed 2 p=0.10 (1928 labels) 12s
+Davis_6y clf seed 2 p=0.30 (5786 labels) 13s
+Davis_6y clf seed 2 p=0.50 (9644 labels) 21s
+Amherst_3y reg seed 0 p=0.05 (482 labels) 5s
+Amherst_3y reg seed 0 p=0.10 (964 labels) 8s
+Amherst_3y reg seed 0 p=0.30 (2892 labels) 7s
+Amherst_3y reg seed 0 p=0.50 (4820 labels) 12s
+Amherst_3y reg seed 1 p=0.05 (482 labels) 6s
+Amherst_3y reg seed 1 p=0.10 (964 labels) 6s
+Amherst_3y reg seed 1 p=0.30 (2892 labels) 10s
+Amherst_3y reg seed 1 p=0.50 (4820 labels) 14s
+Amherst_3y reg seed 2 p=0.05 (482 labels) 5s
+Amherst_3y reg seed 2 p=0.10 (964 labels) 7s
+Amherst_3y reg seed 2 p=0.30 (2892 labels) 10s
+Amherst_3y reg seed 2 p=0.50 (4820 labels) 13s
+Amherst_3y clf seed 0 p=0.05 (482 labels) 8s
+Amherst_3y clf seed 0 p=0.10 (964 labels) 8s
+Amherst_3y clf seed 0 p=0.30 (2892 labels) 10s
+Amherst_3y clf seed 0 p=0.50 (4820 labels) 17s
+Amherst_3y clf seed 1 p=0.05 (482 labels) 8s
+Amherst_3y clf seed 1 p=0.10 (964 labels) 8s
+Amherst_3y clf seed 1 p=0.30 (2892 labels) 11s
+Amherst_3y clf seed 1 p=0.50 (4820 labels) 11s
+Amherst_3y clf seed 2 p=0.05 (482 labels) 8s
+Amherst_3y clf seed 2 p=0.10 (964 labels) 9s
+Amherst_3y clf seed 2 p=0.30 (2892 labels) 9s
+Amherst_3y clf seed 2 p=0.50 (4820 labels) 16s
+           city task     p                  method  nRMSE_mean  macro_f1_mean
+0      Davis_6y  reg  0.05                   Ridge      0.0659            NaN
+1      Davis_6y  reg  0.05  Self-training LightGBM      0.0633            NaN
+2      Davis_6y  reg  0.05                LightGBM      0.0638            NaN
+3      Davis_6y  reg  0.05                     MLP      0.0892            NaN
+4      Davis_6y  reg  0.05        Mean Teacher MLP      0.0838            NaN
+5      Davis_6y  reg  0.05         AE-pretrain MLP      0.1320            NaN
+6      Davis_6y  reg  0.10                   Ridge      0.0646            NaN
+7      Davis_6y  reg  0.10  Self-training LightGBM      0.0615            NaN
+8      Davis_6y  reg  0.10                LightGBM      0.0615            NaN
+9      Davis_6y  reg  0.10                     MLP      0.0701            NaN
+10     Davis_6y  reg  0.10        Mean Teacher MLP      0.0750            NaN
+11     Davis_6y  reg  0.10         AE-pretrain MLP      0.1130            NaN
+12     Davis_6y  reg  0.30                   Ridge      0.0642            NaN
+13     Davis_6y  reg  0.30  Self-training LightGBM      0.0593            NaN
+14     Davis_6y  reg  0.30                LightGBM      0.0594            NaN
+15     Davis_6y  reg  0.30                     MLP      0.0655            NaN
+16     Davis_6y  reg  0.30        Mean Teacher MLP      0.0629            NaN
+17     Davis_6y  reg  0.30         AE-pretrain MLP      0.0622            NaN
+18     Davis_6y  reg  0.50                   Ridge      0.0643            NaN
+19     Davis_6y  reg  0.50  Self-training LightGBM      0.0582            NaN
+20     Davis_6y  reg  0.50                LightGBM      0.0584            NaN
+21     Davis_6y  reg  0.50                     MLP      0.0626            NaN
+22     Davis_6y  reg  0.50        Mean Teacher MLP      0.0611            NaN
+23     Davis_6y  reg  0.50         AE-pretrain MLP      0.0613            NaN
+24     Davis_6y  clf  0.05                  LogReg         NaN         0.7003
+25     Davis_6y  clf  0.05  Self-training LightGBM         NaN         0.7188
+26     Davis_6y  clf  0.05         Label spreading         NaN         0.6391
+27     Davis_6y  clf  0.05                LightGBM         NaN         0.7096
+28     Davis_6y  clf  0.05                     MLP         NaN         0.6770
+29     Davis_6y  clf  0.05        Mean Teacher MLP         NaN         0.6716
+30     Davis_6y  clf  0.05         AE-pretrain MLP         NaN         0.6920
+31     Davis_6y  clf  0.10                  LogReg         NaN         0.6870
+32     Davis_6y  clf  0.10  Self-training LightGBM         NaN         0.7323
+33     Davis_6y  clf  0.10         Label spreading         NaN         0.6279
+34     Davis_6y  clf  0.10                LightGBM         NaN         0.7239
+35     Davis_6y  clf  0.10                     MLP         NaN         0.7119
+36     Davis_6y  clf  0.10        Mean Teacher MLP         NaN         0.6987
+37     Davis_6y  clf  0.10         AE-pretrain MLP         NaN         0.7074
+38     Davis_6y  clf  0.30                  LogReg         NaN         0.7182
+39     Davis_6y  clf  0.30  Self-training LightGBM         NaN         0.7331
+40     Davis_6y  clf  0.30         Label spreading         NaN         0.6690
+41     Davis_6y  clf  0.30                LightGBM         NaN         0.7314
+42     Davis_6y  clf  0.30                     MLP         NaN         0.7311
+43     Davis_6y  clf  0.30        Mean Teacher MLP         NaN         0.7252
+44     Davis_6y  clf  0.30         AE-pretrain MLP         NaN         0.7376
+45     Davis_6y  clf  0.50                  LogReg         NaN         0.7135
+46     Davis_6y  clf  0.50  Self-training LightGBM         NaN         0.7338
+47     Davis_6y  clf  0.50         Label spreading         NaN         0.6739
+48     Davis_6y  clf  0.50                LightGBM         NaN         0.7315
+49     Davis_6y  clf  0.50                     MLP         NaN         0.7109
+50     Davis_6y  clf  0.50        Mean Teacher MLP         NaN         0.7241
+51     Davis_6y  clf  0.50         AE-pretrain MLP         NaN         0.7156
+52   Amherst_3y  reg  0.05                   Ridge      0.1701            NaN
+53   Amherst_3y  reg  0.05  Self-training LightGBM      0.1604            NaN
+54   Amherst_3y  reg  0.05                LightGBM      0.1639            NaN
+55   Amherst_3y  reg  0.05                     MLP      0.1665            NaN
+56   Amherst_3y  reg  0.05        Mean Teacher MLP      0.1770            NaN
+57   Amherst_3y  reg  0.05         AE-pretrain MLP      0.1718            NaN
+58   Amherst_3y  reg  0.10                   Ridge      0.1619            NaN
+59   Amherst_3y  reg  0.10  Self-training LightGBM      0.1614            NaN
+60   Amherst_3y  reg  0.10                LightGBM      0.1657            NaN
+61   Amherst_3y  reg  0.10                     MLP      0.1625            NaN
+62   Amherst_3y  reg  0.10        Mean Teacher MLP      0.1616            NaN
+63   Amherst_3y  reg  0.10         AE-pretrain MLP      0.1677            NaN
+64   Amherst_3y  reg  0.30                   Ridge      0.1615            NaN
+65   Amherst_3y  reg  0.30  Self-training LightGBM      0.1570            NaN
+66   Amherst_3y  reg  0.30                LightGBM      0.1581            NaN
+67   Amherst_3y  reg  0.30                     MLP      0.1622            NaN
+68   Amherst_3y  reg  0.30        Mean Teacher MLP      0.1592            NaN
+69   Amherst_3y  reg  0.30         AE-pretrain MLP      0.1633            NaN
+70   Amherst_3y  reg  0.50                   Ridge      0.1610            NaN
+71   Amherst_3y  reg  0.50  Self-training LightGBM      0.1569            NaN
+72   Amherst_3y  reg  0.50                LightGBM      0.1567            NaN
+73   Amherst_3y  reg  0.50                     MLP      0.1621            NaN
+74   Amherst_3y  reg  0.50        Mean Teacher MLP      0.1609            NaN
+75   Amherst_3y  reg  0.50         AE-pretrain MLP      0.1588            NaN
+76   Amherst_3y  clf  0.05                  LogReg         NaN         0.7903
+77   Amherst_3y  clf  0.05  Self-training LightGBM         NaN         0.7851
+78   Amherst_3y  clf  0.05         Label spreading         NaN         0.7437
+79   Amherst_3y  clf  0.05                LightGBM         NaN         0.7688
+80   Amherst_3y  clf  0.05                     MLP         NaN         0.7898
+81   Amherst_3y  clf  0.05        Mean Teacher MLP         NaN         0.7874
+82   Amherst_3y  clf  0.05         AE-pretrain MLP         NaN         0.7942
+83   Amherst_3y  clf  0.10                  LogReg         NaN         0.8030
+84   Amherst_3y  clf  0.10  Self-training LightGBM         NaN         0.7954
+85   Amherst_3y  clf  0.10         Label spreading         NaN         0.7578
+86   Amherst_3y  clf  0.10                LightGBM         NaN         0.7833
+87   Amherst_3y  clf  0.10                     MLP         NaN         0.8119
+88   Amherst_3y  clf  0.10        Mean Teacher MLP         NaN         0.8022
+89   Amherst_3y  clf  0.10         AE-pretrain MLP         NaN         0.8063
+90   Amherst_3y  clf  0.30                  LogReg         NaN         0.8091
+91   Amherst_3y  clf  0.30  Self-training LightGBM         NaN         0.8098
+92   Amherst_3y  clf  0.30         Label spreading         NaN         0.7886
+93   Amherst_3y  clf  0.30                LightGBM         NaN         0.8010
+94   Amherst_3y  clf  0.30                     MLP         NaN         0.8080
+95   Amherst_3y  clf  0.30        Mean Teacher MLP         NaN         0.8056
+96   Amherst_3y  clf  0.30         AE-pretrain MLP         NaN         0.8047
+97   Amherst_3y  clf  0.50                  LogReg         NaN         0.8039
+98   Amherst_3y  clf  0.50  Self-training LightGBM         NaN         0.8005
+99   Amherst_3y  clf  0.50         Label spreading         NaN         0.7924
+100  Amherst_3y  clf  0.50                LightGBM         NaN         0.7948
+101  Amherst_3y  clf  0.50                     MLP         NaN         0.8017
+102  Amherst_3y  clf  0.50        Mean Teacher MLP         NaN         0.8058
+103  Amherst_3y  clf  0.50         AE-pretrain MLP         NaN         0.8009
+          city task                     ssl  ...     p  gain_mean  gain_std
+0   Amherst_3y  clf  Self-training LightGBM  ...  0.05     0.0163    0.0111
+1   Amherst_3y  clf  Self-training LightGBM  ...  0.10     0.0121    0.0043
+2   Amherst_3y  clf  Self-training LightGBM  ...  0.30     0.0088    0.0037
+3   Amherst_3y  clf  Self-training LightGBM  ...  0.50     0.0057    0.0056
+4   Amherst_3y  clf         Label spreading  ...  0.05    -0.0466    0.0151
+5   Amherst_3y  clf         Label spreading  ...  0.10    -0.0451    0.0026
+6   Amherst_3y  clf         Label spreading  ...  0.30    -0.0206    0.0077
+7   Amherst_3y  clf         Label spreading  ...  0.50    -0.0115    0.0027
+8   Amherst_3y  clf        Mean Teacher MLP  ...  0.05    -0.0024    0.0020
+9   Amherst_3y  clf        Mean Teacher MLP  ...  0.10    -0.0097    0.0092
+10  Amherst_3y  clf        Mean Teacher MLP  ...  0.30    -0.0024    0.0051
+11  Amherst_3y  clf        Mean Teacher MLP  ...  0.50     0.0041    0.0073
+12  Amherst_3y  clf         AE-pretrain MLP  ...  0.05     0.0043    0.0051
+13  Amherst_3y  clf         AE-pretrain MLP  ...  0.10    -0.0057    0.0016
+14  Amherst_3y  clf         AE-pretrain MLP  ...  0.30    -0.0033    0.0052
+15  Amherst_3y  clf         AE-pretrain MLP  ...  0.50    -0.0008    0.0062
+16  Amherst_3y  reg  Self-training LightGBM  ...  0.05     0.0036    0.0011
+17  Amherst_3y  reg  Self-training LightGBM  ...  0.10     0.0043    0.0009
+18  Amherst_3y  reg  Self-training LightGBM  ...  0.30     0.0011    0.0006
+19  Amherst_3y  reg  Self-training LightGBM  ...  0.50    -0.0002    0.0001
+20  Amherst_3y  reg        Mean Teacher MLP  ...  0.05    -0.0105    0.0034
+21  Amherst_3y  reg        Mean Teacher MLP  ...  0.10     0.0008    0.0041
+22  Amherst_3y  reg        Mean Teacher MLP  ...  0.30     0.0030    0.0004
+23  Amherst_3y  reg        Mean Teacher MLP  ...  0.50     0.0011    0.0053
+24  Amherst_3y  reg         AE-pretrain MLP  ...  0.05    -0.0053    0.0061
+25  Amherst_3y  reg         AE-pretrain MLP  ...  0.10    -0.0053    0.0036
+26  Amherst_3y  reg         AE-pretrain MLP  ...  0.30    -0.0011    0.0025
+27  Amherst_3y  reg         AE-pretrain MLP  ...  0.50     0.0032    0.0043
+28    Davis_6y  clf  Self-training LightGBM  ...  0.05     0.0092    0.0007
+29    Davis_6y  clf  Self-training LightGBM  ...  0.10     0.0084    0.0065
+30    Davis_6y  clf  Self-training LightGBM  ...  0.30     0.0017    0.0011
+31    Davis_6y  clf  Self-training LightGBM  ...  0.50     0.0024    0.0014
+32    Davis_6y  clf         Label spreading  ...  0.05    -0.0612    0.0344
+33    Davis_6y  clf         Label spreading  ...  0.10    -0.0591    0.0164
+34    Davis_6y  clf         Label spreading  ...  0.30    -0.0493    0.0098
+35    Davis_6y  clf         Label spreading  ...  0.50    -0.0396    0.0028
+36    Davis_6y  clf        Mean Teacher MLP  ...  0.05    -0.0054    0.0044
+37    Davis_6y  clf        Mean Teacher MLP  ...  0.10    -0.0132    0.0107
+38    Davis_6y  clf        Mean Teacher MLP  ...  0.30    -0.0059    0.0037
+39    Davis_6y  clf        Mean Teacher MLP  ...  0.50     0.0132    0.0089
+40    Davis_6y  clf         AE-pretrain MLP  ...  0.05     0.0150    0.0204
+41    Davis_6y  clf         AE-pretrain MLP  ...  0.10    -0.0045    0.0098
+42    Davis_6y  clf         AE-pretrain MLP  ...  0.30     0.0065    0.0012
+43    Davis_6y  clf         AE-pretrain MLP  ...  0.50     0.0047    0.0048
+44    Davis_6y  reg  Self-training LightGBM  ...  0.05     0.0005    0.0010
+45    Davis_6y  reg  Self-training LightGBM  ...  0.10    -0.0000    0.0004
+46    Davis_6y  reg  Self-training LightGBM  ...  0.30     0.0000    0.0002
+47    Davis_6y  reg  Self-training LightGBM  ...  0.50     0.0002    0.0002
+48    Davis_6y  reg        Mean Teacher MLP  ...  0.05     0.0055    0.0088
+49    Davis_6y  reg        Mean Teacher MLP  ...  0.10    -0.0049    0.0066
+50    Davis_6y  reg        Mean Teacher MLP  ...  0.30     0.0026    0.0007
+51    Davis_6y  reg        Mean Teacher MLP  ...  0.50     0.0015    0.0018
+52    Davis_6y  reg         AE-pretrain MLP  ...  0.05    -0.0428    0.0677
+53    Davis_6y  reg         AE-pretrain MLP  ...  0.10    -0.0429    0.0620
+54    Davis_6y  reg         AE-pretrain MLP  ...  0.30     0.0034    0.0016
+55    Davis_6y  reg         AE-pretrain MLP  ...  0.50     0.0013    0.0019
+
+[56 rows x 7 columns]
