@@ -1,0 +1,72 @@
+problem,setting,method,metric,mean,std,extra
+P1 classification,Huron_6y / sky_spec,LightGBM,balanced_accuracy,0.9941368589799088,0.0001600590013115,macro_F1=0.993
+P1 classification,SantaBarbara_6y / sky_spec,LightGBM,balanced_accuracy,0.9933449362761944,0.0004277609732035,macro_F1=0.991
+P1 classification,LaJolla_6y / sky_spec,XGBoost,balanced_accuracy,0.9922823819706292,0.0002661386280109,macro_F1=0.992
+P1 classification,Davis_6y / sky_spec,XGBoost,balanced_accuracy,0.9908849686094646,9.2595663089935e-05,macro_F1=0.989
+P1 classification,Amherst_3y / sky_spec,XGBoost,balanced_accuracy,0.9880915920814722,0.0001542234201263,macro_F1=0.988
+P1 classification,Davis_6y / regime,XGBoost,balanced_accuracy,0.9466487582070674,0.0001409075895345,macro_F1=0.947
+P1 classification,Huron_6y / regime,XGBoost,balanced_accuracy,0.917731645430747,0.0012349393128123,macro_F1=0.915
+P1 classification,SantaBarbara_6y / regime,LightGBM,balanced_accuracy,0.8540994977163295,0.0003707918305773,macro_F1=0.854
+P1 classification,LaJolla_6y / regime,RandomForest,balanced_accuracy,0.8402416466064303,0.0017787707150834,macro_F1=0.836
+P1 classification,Amherst_3y / sky_strict,MLP (torch),balanced_accuracy,0.8235652454299675,0.0050784207261714,macro_F1=0.823
+P1 classification,LaJolla_6y / sky_strict,LogReg,balanced_accuracy,0.8019660839259259,0.0,macro_F1=0.721
+P1 classification,Huron_6y / sky_strict,LogReg,balanced_accuracy,0.7952880682337757,0.0,macro_F1=0.724
+P1 classification,SantaBarbara_6y / sky_strict,LogReg,balanced_accuracy,0.7779876306140898,0.0,macro_F1=0.751
+P1 classification,Davis_6y / sky_strict,MLP (torch),balanced_accuracy,0.7676902452623606,0.0054323815987261,macro_F1=0.726
+P1 classification,Amherst_3y / regime,RandomForest,balanced_accuracy,0.7605183810528962,0.0013636191566787,macro_F1=0.759
+P2 regression,ablation / Huron / static/6y,LightGBM,RMSE_kW,3.0562802798561446,0.013584470399427,"nRMSE=0.0397, MAE=1.75"
+P2 regression,ablation / Huron / static/3y,LightGBM,RMSE_kW,3.1204589064792825,0.0097636608423232,"nRMSE=0.0407, MAE=1.78"
+P2 regression,same_city / Huron_6y / static+lag,LightGBM,RMSE_kW,3.2312759313891086,0.0018280748313525,"nRMSE=0.0419, MAE=1.76"
+P2 regression,same_city / SantaBarbara_6y / static+lag,RandomForest,RMSE_kW,3.635110110870438,0.0119713951779626,"nRMSE=0.0474, MAE=1.82"
+P2 regression,same_city / Huron_6y / static,LightGBM,RMSE_kW,3.811066093670057,0.0074785601705005,"nRMSE=0.0495, MAE=2.21"
+P2 regression,same_city / LaJolla_6y / static+lag,RandomForest,RMSE_kW,4.2165202827125015,0.0046056828034591,"nRMSE=0.0583, MAE=2.82"
+P2 regression,same_city / LaJolla_6y / static,RandomForest,RMSE_kW,5.412836702434865,0.0056823251577477,"nRMSE=0.0748, MAE=3.68"
+P2 regression,ablation / LaJolla / static/6y,LightGBM,RMSE_kW,5.4802496976601445,0.0104910296545812,"nRMSE=0.0758, MAE=3.85"
+P2 regression,ablation / LaJolla / static/3y,XGBoost,RMSE_kW,5.513347770948184,0.0138188208709619,"nRMSE=0.0762, MAE=3.81"
+P2 regression,cross_city / Davis6y->Huron_6y / static/per-city-norm,RandomForest,RMSE_kW,6.985291255580588,0.0048666716423782,"nRMSE=0.0907, MAE=5.60"
+P2 regression,ablation / SantaBarbara / static/3y,XGBoost,RMSE_kW,8.513116457566875,0.041909966519881,"nRMSE=0.1116, MAE=5.39"
+P2 regression,cross_city / Davis6y->LaJolla_6y / static/per-city-norm,Ridge,RMSE_kW,8.603944420926878,0.0,"nRMSE=0.1190, MAE=6.85"
+P2 regression,same_city / SantaBarbara_6y / static,LightGBM,RMSE_kW,8.98751840970872,0.0757997422971504,"nRMSE=0.1172, MAE=5.58"
+P2 regression,ablation / SantaBarbara / static/6y,Ridge,RMSE_kW,9.649811041854688,0.0,"nRMSE=0.1259, MAE=7.58"
+P2 regression,ablation / Davis / static/6y,LightGBM,RMSE_kW,11.615332870015946,0.0346100416934695,"nRMSE=0.0442, MAE=5.79"
+P2 regression,cross_city / Davis6y->SantaBarbara_6y / static/per-city-norm,kNN,RMSE_kW,11.716448968624368,0.0,"nRMSE=0.1528, MAE=8.95"
+P2 regression,ablation / Davis / static/3y,LightGBM,RMSE_kW,11.73616132343936,0.0311621808977141,"nRMSE=0.0454, MAE=5.98"
+P2 regression,same_city / Davis_6y / static+lag,XGBoost,RMSE_kW,12.116257741340108,0.0361383441616578,"nRMSE=0.0461, MAE=6.18"
+P2 regression,same_city / Davis_6y / static,LightGBM,RMSE_kW,14.961783063724246,0.0035148049072442,"nRMSE=0.0569, MAE=8.23"
+P2 regression,same_city / Amherst_3y / static+lag,RandomForest,RMSE_kW,15.6483739220162,0.0184996943053785,"nRMSE=0.1185, MAE=10.22"
+P2 regression,same_city / Amherst_3y / static,RandomForest,RMSE_kW,20.08047103007583,0.0221003395011812,"nRMSE=0.1521, MAE=13.42"
+P2 regression,cross_city / Davis6y->Amherst_3y / static/per-city-norm,LightGBM,RMSE_kW,28.303994669695555,0.0183241995870694,"nRMSE=0.2144, MAE=21.39"
+P2 regression,"sequence K=12, 30-min ahead / Amherst_3y",LightGBM (flat window),RMSE_kW,13.915037651952543,0.009914695402105,"nRMSE=0.1054, MAE=9.21"
+P2 regression,"sequence K=12, 30-min ahead / Davis_6y",LightGBM (flat window) +resid,RMSE_kW,14.477817248214514,0.020328790943364,"nRMSE=0.0551, MAE=7.68"
+P3 dimension reduction,Davis_6y / clf / raw 29 dims,LightGBM (raw),bal_acc,0.7622156921672195,0.0020395471553016,
+P3 dimension reduction,Davis_6y / clf / best reduced,PCA d=15 + LightGBM,bal_acc,0.7364452144020275,0.0035663033357601,
+P3 dimension reduction,Davis_6y / reg / raw 36 dims,LightGBM (raw),RMSE,12.17183106752841,0.0215746154439573,
+P3 dimension reduction,Davis_6y / reg / best reduced,PCA d=15 + LightGBM,RMSE,14.496930161932504,0.0502326818359443,
+P3 dimension reduction,Amherst_3y / clf / raw 29 dims,LightGBM (raw),bal_acc,0.7945912660785428,0.0021868038455991,
+P3 dimension reduction,Amherst_3y / clf / best reduced,PCA d=15 + LightGBM,bal_acc,0.8061368633758038,0.002286279107744,
+P3 dimension reduction,Amherst_3y / reg / raw 36 dims,LightGBM (raw),RMSE,16.419779835172516,0.0427627029880518,
+P3 dimension reduction,Amherst_3y / reg / best reduced,VAE d=15 + LightGBM,RMSE,17.610466693998834,0.124926938866631,
+P4 semi-supervised,Amherst_3y / clf / 10% labels,Self-training LightGBM vs LightGBM,gain (macro-F1),0.0120745981148282,0.0042726988135476,positive = SSL better
+P4 semi-supervised,Amherst_3y / reg / 10% labels,Self-training LightGBM vs LightGBM,gain (-nRMSE),0.004305884103114,0.0008932728631754,positive = SSL better
+P4 semi-supervised,Davis_6y / clf / 10% labels,Self-training LightGBM vs LightGBM,gain (macro-F1),0.0083780889198919,0.0064965982800292,positive = SSL better
+P4 semi-supervised,Davis_6y / reg / 10% labels,Self-training LightGBM vs LightGBM,gain (-nRMSE),-2.748195425869108e-06,0.000439530386468,positive = SSL better
+P5 transfer,Davis6y -> Amherst_3y / k=10,LightGBM warm-start,RMSE_kW,26.99164074756891,2.1613232585822275,"gain vs few-shot=2.78 kW, vs zero-shot=1.31 kW"
+P5 transfer,Davis6y -> Amherst_3y / k=50,Linear recalibration,RMSE_kW,22.432146250962045,0.4681384665066142,"gain vs few-shot=3.16 kW, vs zero-shot=5.87 kW"
+P5 transfer,Davis6y -> Amherst_3y / k=100,Fine-tune MLP (head),RMSE_kW,21.894438812303022,0.1669823554825194,"gain vs few-shot=1.86 kW, vs zero-shot=6.41 kW"
+P5 transfer,Davis6y -> Amherst_3y / k=500,Fine-tune MLP (all),RMSE_kW,21.005328261040827,0.1666346318443505,"gain vs few-shot=0.70 kW, vs zero-shot=7.30 kW"
+P5 transfer,Davis6y -> Amherst_3y / k=all,CORAL + pooled,RMSE_kW,20.38289526227956,0.0744102538311469,"gain vs few-shot=0.18 kW, vs zero-shot=7.92 kW"
+P5 transfer,Davis6y -> Huron_3y / k=10,LightGBM warm-start,RMSE_kW,5.499131360393863,1.1329792363902549,"gain vs few-shot=1.67 kW, vs zero-shot=1.41 kW"
+P5 transfer,Davis6y -> Huron_3y / k=50,LightGBM warm-start,RMSE_kW,4.243660863474602,0.2170761047699375,"gain vs few-shot=0.47 kW, vs zero-shot=2.66 kW"
+P5 transfer,Davis6y -> Huron_3y / k=100,Fine-tune MLP (all),RMSE_kW,3.8254449917429465,0.0222151917020606,"gain vs few-shot=0.22 kW, vs zero-shot=3.08 kW"
+P5 transfer,Davis6y -> Huron_3y / k=500,Residual stacking,RMSE_kW,3.4806274560606454,0.0362325813426299,"gain vs few-shot=0.10 kW, vs zero-shot=3.43 kW"
+P5 transfer,Davis6y -> Huron_3y / k=all,Pooled + upweighted,RMSE_kW,3.149225976507409,7.903612533931955e-05,"gain vs few-shot=-0.00 kW, vs zero-shot=3.76 kW"
+P5 transfer,Davis6y -> SantaBarbara_3y / k=10,Fine-tune MLP (all),RMSE_kW,10.476078524414085,0.9538226182334012,"gain vs few-shot=1.06 kW, vs zero-shot=1.46 kW"
+P5 transfer,Davis6y -> SantaBarbara_3y / k=50,LightGBM warm-start,RMSE_kW,9.539432752152738,0.0745602872816041,"gain vs few-shot=1.69 kW, vs zero-shot=2.40 kW"
+P5 transfer,Davis6y -> SantaBarbara_3y / k=100,LightGBM warm-start,RMSE_kW,9.1083706847027,0.2381943671832974,"gain vs few-shot=0.96 kW, vs zero-shot=2.83 kW"
+P5 transfer,Davis6y -> SantaBarbara_3y / k=500,LightGBM warm-start,RMSE_kW,8.438316745106468,0.0844452645100008,"gain vs few-shot=0.59 kW, vs zero-shot=3.50 kW"
+P5 transfer,Davis6y -> SantaBarbara_3y / k=all,LightGBM warm-start,RMSE_kW,8.126878431961137,0.0171886973099271,"gain vs few-shot=0.45 kW, vs zero-shot=3.81 kW"
+P5 transfer,Davis6y -> LaJolla_3y / k=10,Linear recalibration,RMSE_kW,8.011173360707971,0.4760538809186794,"gain vs few-shot=3.17 kW, vs zero-shot=0.86 kW"
+P5 transfer,Davis6y -> LaJolla_3y / k=50,LightGBM warm-start,RMSE_kW,6.884610713559327,0.3109060893386131,"gain vs few-shot=0.48 kW, vs zero-shot=1.99 kW"
+P5 transfer,Davis6y -> LaJolla_3y / k=100,Fine-tune MLP (all),RMSE_kW,6.472172717200688,0.627436982041022,"gain vs few-shot=0.38 kW, vs zero-shot=2.40 kW"
+P5 transfer,Davis6y -> LaJolla_3y / k=500,LightGBM warm-start,RMSE_kW,5.803797345323278,0.0674044717894612,"gain vs few-shot=0.38 kW, vs zero-shot=3.07 kW"
+P5 transfer,Davis6y -> LaJolla_3y / k=all,LightGBM warm-start,RMSE_kW,5.378672970382397,0.0071685991767481,"gain vs few-shot=0.15 kW, vs zero-shot=3.50 kW"

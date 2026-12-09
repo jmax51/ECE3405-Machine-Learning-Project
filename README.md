@@ -17,6 +17,11 @@ pip install -r requirements.txt          # Python 3.13, CPU only
 | 2 Regression (sequence, K=12) | `python src/p2_sequence.py` (~25 min) | `results/p2_seq_summary.csv`, `figures/p2_seq_pred_vs_truth.png` |
 | 3 Dimension reduction | `python src/p3_dimred.py` (~30 min; `--viz-only` redraws t-SNE/UMAP) | `results/p3_intrinsic.csv`, `p3_downstream.csv`, `p3_trustworthiness.csv`, `figures/p3_*.png` |
 | 4 Semi-supervised | `python src/p4_semisupervised.py` (~10 min) | `results/p4_summary.csv`, `p4_gains.csv`, `p4_auc.csv`, `figures/p4_label_efficiency.png` |
+| 5 Transfer | `python src/p5_transfer.py` (~15 min) | `results/p5_table.csv`, `p5_summary.csv`, `figures/p5_rmse_vs_k.png` |
+| All headline metrics | `python src/collect_results.py` | `results/results.json`, `results/results.csv` |
+
+Per-seed results for every problem are in `results/p*_per_seed.csv`. Scripts with `--plot-only` / `--viz-only`
+flags redraw their figures from saved CSVs without retraining.
 
 All shared code (loading, features, splits, metrics, torch MLP) is in `src/common.py`.
 
@@ -29,6 +34,10 @@ All shared code (loading, features, splits, metrics, torch MLP) is in `src/commo
   Deterministic models (LogReg, kNN, SVM) give std = 0.
 - **Features:** Cloud Type one-hot (codes 0–12), sin/cos of hour, day-of-year and wind direction,
   clear-sky index CSI = GHI / Clearsky GHI.
+- **Environment:** all reported numbers come from Python 3.13 on a 2-core CPU Linux machine (no GPU),
+  using the exact package versions pinned in `requirements.txt`. PyTorch runs with
+  `torch.use_deterministic_algorithms`. Multi-threaded tree libraries can differ in the last decimal
+  on other hardware.
 
 ---
 
@@ -246,6 +255,72 @@ settings (`p4_auc.csv`): Davis power 0.9404, Amherst power 0.8419, Davis sky 0.7
 - Self-training is the one method that helps consistently. Its base learner (LightGBM) is already the
   strongest model, and it only adopts pseudo-labels it is confident about. These likely come from the
   same weather regimes as the labeled rows, so they add more examples without much label noise.
+
+## Problem 5 — Transfer learning (Davis 6y → data-poor 3y cities)
+- **Source:** Davis 6y train split (~19k rows).
+- **Targets:** Amherst 3y (main) and Huron, Santa Barbara, La Jolla 3y.
+- **Task:** Output Power regression, static features.
+- **Target protocol:** chronological 80/20. The test split is never used for fitting. Few-shot labels
+  are k random rows of the target train split, k ∈ {10, 50, 100, 500}, with "all" as an upper reference.
+- **Normalization:** per city, as in Problem 2. Inputs are standardized with each city's own unlabeled
+  train inputs; target = P / capacity proxy (target train-split max).
+- **Seeds:** 0/1/2 control both the k-sample draw and the models.
+
+Baselines:
+- **Zero-shot:** the source LightGBM or MLP applied directly.
+- **Few-shot:** Ridge, LightGBM or MLP trained only on the k target labels. The best of the three is
+  the baseline.
+
+Transfer methods:
+- **Linear recalibration:** a·f_src + b.
+- **Residual stacking:** Ridge on [f_src, x].
+- **Fine-tune MLP:** head only, or all layers.
+- **LightGBM warm-start:** continue boosting the source model on target rows.
+- **Pooled + upweighted:** source + target rows, with the target carrying 30 % of the weight.
+- **CORAL + pooled:** source covariance aligned to the target's unlabeled inputs first.
+
+**Target-domain RMSE (kW), Davis 6y → Amherst 3y** (mean ± std over 3 seeds; `results/p5_table.csv`
+has all targets):
+
+| k | Zero-shot (best) | Few-shot (best) | Transfer (best) | gain vs few-shot | gain vs zero-shot |
+|---|---|---|---|---|---|
+| 10 | 28.30 (LightGBM) | 29.78 (LightGBM) | **26.99 ± 2.16** LightGBM warm-start | +2.78 | +1.31 |
+| 50 | 28.30 | 25.59 (LightGBM) | **22.43 ± 0.47** Linear recalibration | +3.16 | +5.87 |
+| 100 | 28.30 | 23.76 (MLP) | **21.89 ± 0.17** Fine-tune MLP (head) | +1.86 | +6.41 |
+| 500 | 28.30 | 21.71 (MLP) | **21.01 ± 0.17** Fine-tune MLP (all) | +0.70 | +7.30 |
+| all (9.6k) | 28.30 | 20.56 (LightGBM) | **20.38 ± 0.07** CORAL + pooled | +0.18 | +7.92 |
+
+**All targets, best transfer vs both baselines** (RMSE kW; gain = baseline − transfer, positive = transfer better):
+
+| Target | k = 10 | k = 50 | k = 100 | k = 500 |
+|---|---|---|---|---|
+| Huron | 5.50 (+1.67 / +1.41) | 4.24 (+0.47 / +2.66) | 3.83 (+0.22 / +3.08) | 3.48 (+0.10 / +3.43) |
+| Santa Barbara | 10.48 (+1.06 / +1.46) | 9.54 (+1.69 / +2.40) | 9.11 (+0.96 / +2.83) | 8.44 (+0.59 / +3.50) |
+| La Jolla | 8.01 (+3.17 / +0.86) | 6.88 (+0.48 / +1.99) | 6.47 (+0.38 / +2.40) | 5.80 (+0.38 / +3.07) |
+
+The gains are listed as (vs few-shot / vs zero-shot). Transfer beats both baselines in all 16 few-shot
+settings and in 3 of 4 "all"-label settings; Huron with all labels is a tie (−0.002 kW). Its value is
+largest at k = 10–100 and shrinks as target labels grow. At k = 10 the seed std is large (±1–2 kW), so
+the k = 10 gains are within noise. From k = 50 on, the gain over the best baseline exceeds 2 std of
+the transfer result everywhere except La Jolla at k = 50 and 100.
+
+**What transferred and what did not.**
+- **What transferred:** the shape of the irradiance → power response. With only 50 Amherst labels,
+  linear recalibration (two parameters: a·f_src + b) cuts RMSE from 28.3 to 22.4 kW. The Davis model
+  already ranks conditions correctly; it was mainly mis-scaled and offset for Amherst.
+- **What did not transfer:** site-specific effects. Examples are Amherst's snow/outage zeros and the
+  satellite-vs-local mismatch at Santa Barbara (Problem 2). The source has never seen these, so even
+  the best transfer model in Amherst stays at ~16 % nRMSE.
+- **The best methods let the target overrule the source gradually.** LightGBM warm-start is the best
+  transfer method in 10 of 20 settings, and fine-tuning all MLP layers in 4. Warm-start keeps the source
+  trees and adds small corrective trees. Pooled training with upweighting is more rigid and helps less
+  at small k.
+- **CORAL adds little over plain pooling:** 0.1–0.5 kW for Amherst, within ±0.1 kW for the others
+  (−0.3 kW for Santa Barbara with all labels). Per-city standardization already aligns the first moments,
+  and the remaining covariance shift is small next to the change in the label relationship.
+- **Negative transfer was not observed** for the best method. Some individual methods do transfer
+  negatively. Residual stacking in Santa Barbara at k = 50 (13.6 kW) is worse than zero-shot (11.9), and
+  the head-only and linear fine-tunes plateau at or above few-shot once k ≥ 500 (`figures/p5_rmse_vs_k.png`).
 
 ## AI assistance disclosure
 Code was written with Claude (Anthropic) as a coding assistant; all runs were executed and verified by the author.

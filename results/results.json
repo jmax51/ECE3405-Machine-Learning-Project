@@ -1,0 +1,649 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split": "chronological 80/20 (see splits.json)",
+  "results": [
+    {
+      "problem": "P1 classification",
+      "setting": "Huron_6y / sky_spec",
+      "method": "LightGBM",
+      "metric": "balanced_accuracy",
+      "mean": 0.9941368589799088,
+      "std": 0.0001600590013115,
+      "extra": "macro_F1=0.993"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "SantaBarbara_6y / sky_spec",
+      "method": "LightGBM",
+      "metric": "balanced_accuracy",
+      "mean": 0.9933449362761944,
+      "std": 0.0004277609732035,
+      "extra": "macro_F1=0.991"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "LaJolla_6y / sky_spec",
+      "method": "XGBoost",
+      "metric": "balanced_accuracy",
+      "mean": 0.9922823819706292,
+      "std": 0.0002661386280109,
+      "extra": "macro_F1=0.992"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Davis_6y / sky_spec",
+      "method": "XGBoost",
+      "metric": "balanced_accuracy",
+      "mean": 0.9908849686094646,
+      "std": 9.2595663089935e-05,
+      "extra": "macro_F1=0.989"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Amherst_3y / sky_spec",
+      "method": "XGBoost",
+      "metric": "balanced_accuracy",
+      "mean": 0.9880915920814722,
+      "std": 0.0001542234201263,
+      "extra": "macro_F1=0.988"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Davis_6y / regime",
+      "method": "XGBoost",
+      "metric": "balanced_accuracy",
+      "mean": 0.9466487582070674,
+      "std": 0.0001409075895345,
+      "extra": "macro_F1=0.947"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Huron_6y / regime",
+      "method": "XGBoost",
+      "metric": "balanced_accuracy",
+      "mean": 0.917731645430747,
+      "std": 0.0012349393128123,
+      "extra": "macro_F1=0.915"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "SantaBarbara_6y / regime",
+      "method": "LightGBM",
+      "metric": "balanced_accuracy",
+      "mean": 0.8540994977163295,
+      "std": 0.0003707918305773,
+      "extra": "macro_F1=0.854"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "LaJolla_6y / regime",
+      "method": "RandomForest",
+      "metric": "balanced_accuracy",
+      "mean": 0.8402416466064303,
+      "std": 0.0017787707150834,
+      "extra": "macro_F1=0.836"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Amherst_3y / sky_strict",
+      "method": "MLP (torch)",
+      "metric": "balanced_accuracy",
+      "mean": 0.8235652454299675,
+      "std": 0.0050784207261714,
+      "extra": "macro_F1=0.823"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "LaJolla_6y / sky_strict",
+      "method": "LogReg",
+      "metric": "balanced_accuracy",
+      "mean": 0.8019660839259259,
+      "std": 0.0,
+      "extra": "macro_F1=0.721"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Huron_6y / sky_strict",
+      "method": "LogReg",
+      "metric": "balanced_accuracy",
+      "mean": 0.7952880682337757,
+      "std": 0.0,
+      "extra": "macro_F1=0.724"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "SantaBarbara_6y / sky_strict",
+      "method": "LogReg",
+      "metric": "balanced_accuracy",
+      "mean": 0.7779876306140898,
+      "std": 0.0,
+      "extra": "macro_F1=0.751"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Davis_6y / sky_strict",
+      "method": "MLP (torch)",
+      "metric": "balanced_accuracy",
+      "mean": 0.7676902452623606,
+      "std": 0.0054323815987261,
+      "extra": "macro_F1=0.726"
+    },
+    {
+      "problem": "P1 classification",
+      "setting": "Amherst_3y / regime",
+      "method": "RandomForest",
+      "metric": "balanced_accuracy",
+      "mean": 0.7605183810528962,
+      "std": 0.0013636191566787,
+      "extra": "macro_F1=0.759"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / Huron / static/6y",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 3.0562802798561446,
+      "std": 0.013584470399427,
+      "extra": "nRMSE=0.0397, MAE=1.75"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / Huron / static/3y",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 3.1204589064792825,
+      "std": 0.0097636608423232,
+      "extra": "nRMSE=0.0407, MAE=1.78"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / Huron_6y / static+lag",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 3.2312759313891086,
+      "std": 0.0018280748313525,
+      "extra": "nRMSE=0.0419, MAE=1.76"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / SantaBarbara_6y / static+lag",
+      "method": "RandomForest",
+      "metric": "RMSE_kW",
+      "mean": 3.635110110870438,
+      "std": 0.0119713951779626,
+      "extra": "nRMSE=0.0474, MAE=1.82"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / Huron_6y / static",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 3.811066093670057,
+      "std": 0.0074785601705005,
+      "extra": "nRMSE=0.0495, MAE=2.21"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / LaJolla_6y / static+lag",
+      "method": "RandomForest",
+      "metric": "RMSE_kW",
+      "mean": 4.2165202827125015,
+      "std": 0.0046056828034591,
+      "extra": "nRMSE=0.0583, MAE=2.82"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / LaJolla_6y / static",
+      "method": "RandomForest",
+      "metric": "RMSE_kW",
+      "mean": 5.412836702434865,
+      "std": 0.0056823251577477,
+      "extra": "nRMSE=0.0748, MAE=3.68"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / LaJolla / static/6y",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 5.4802496976601445,
+      "std": 0.0104910296545812,
+      "extra": "nRMSE=0.0758, MAE=3.85"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / LaJolla / static/3y",
+      "method": "XGBoost",
+      "metric": "RMSE_kW",
+      "mean": 5.513347770948184,
+      "std": 0.0138188208709619,
+      "extra": "nRMSE=0.0762, MAE=3.81"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "cross_city / Davis6y->Huron_6y / static/per-city-norm",
+      "method": "RandomForest",
+      "metric": "RMSE_kW",
+      "mean": 6.985291255580588,
+      "std": 0.0048666716423782,
+      "extra": "nRMSE=0.0907, MAE=5.60"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / SantaBarbara / static/3y",
+      "method": "XGBoost",
+      "metric": "RMSE_kW",
+      "mean": 8.513116457566875,
+      "std": 0.041909966519881,
+      "extra": "nRMSE=0.1116, MAE=5.39"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "cross_city / Davis6y->LaJolla_6y / static/per-city-norm",
+      "method": "Ridge",
+      "metric": "RMSE_kW",
+      "mean": 8.603944420926878,
+      "std": 0.0,
+      "extra": "nRMSE=0.1190, MAE=6.85"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / SantaBarbara_6y / static",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 8.98751840970872,
+      "std": 0.0757997422971504,
+      "extra": "nRMSE=0.1172, MAE=5.58"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / SantaBarbara / static/6y",
+      "method": "Ridge",
+      "metric": "RMSE_kW",
+      "mean": 9.649811041854688,
+      "std": 0.0,
+      "extra": "nRMSE=0.1259, MAE=7.58"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / Davis / static/6y",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 11.615332870015946,
+      "std": 0.0346100416934695,
+      "extra": "nRMSE=0.0442, MAE=5.79"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "cross_city / Davis6y->SantaBarbara_6y / static/per-city-norm",
+      "method": "kNN",
+      "metric": "RMSE_kW",
+      "mean": 11.716448968624368,
+      "std": 0.0,
+      "extra": "nRMSE=0.1528, MAE=8.95"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "ablation / Davis / static/3y",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 11.73616132343936,
+      "std": 0.0311621808977141,
+      "extra": "nRMSE=0.0454, MAE=5.98"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / Davis_6y / static+lag",
+      "method": "XGBoost",
+      "metric": "RMSE_kW",
+      "mean": 12.116257741340108,
+      "std": 0.0361383441616578,
+      "extra": "nRMSE=0.0461, MAE=6.18"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / Davis_6y / static",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 14.961783063724246,
+      "std": 0.0035148049072442,
+      "extra": "nRMSE=0.0569, MAE=8.23"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / Amherst_3y / static+lag",
+      "method": "RandomForest",
+      "metric": "RMSE_kW",
+      "mean": 15.6483739220162,
+      "std": 0.0184996943053785,
+      "extra": "nRMSE=0.1185, MAE=10.22"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "same_city / Amherst_3y / static",
+      "method": "RandomForest",
+      "metric": "RMSE_kW",
+      "mean": 20.08047103007583,
+      "std": 0.0221003395011812,
+      "extra": "nRMSE=0.1521, MAE=13.42"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "cross_city / Davis6y->Amherst_3y / static/per-city-norm",
+      "method": "LightGBM",
+      "metric": "RMSE_kW",
+      "mean": 28.303994669695555,
+      "std": 0.0183241995870694,
+      "extra": "nRMSE=0.2144, MAE=21.39"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "sequence K=12, 30-min ahead / Amherst_3y",
+      "method": "LightGBM (flat window)",
+      "metric": "RMSE_kW",
+      "mean": 13.915037651952543,
+      "std": 0.009914695402105,
+      "extra": "nRMSE=0.1054, MAE=9.21"
+    },
+    {
+      "problem": "P2 regression",
+      "setting": "sequence K=12, 30-min ahead / Davis_6y",
+      "method": "LightGBM (flat window) +resid",
+      "metric": "RMSE_kW",
+      "mean": 14.477817248214514,
+      "std": 0.020328790943364,
+      "extra": "nRMSE=0.0551, MAE=7.68"
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Davis_6y / clf / raw 29 dims",
+      "method": "LightGBM (raw)",
+      "metric": "bal_acc",
+      "mean": 0.7622156921672195,
+      "std": 0.0020395471553016,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Davis_6y / clf / best reduced",
+      "method": "PCA d=15 + LightGBM",
+      "metric": "bal_acc",
+      "mean": 0.7364452144020275,
+      "std": 0.0035663033357601,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Davis_6y / reg / raw 36 dims",
+      "method": "LightGBM (raw)",
+      "metric": "RMSE",
+      "mean": 12.17183106752841,
+      "std": 0.0215746154439573,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Davis_6y / reg / best reduced",
+      "method": "PCA d=15 + LightGBM",
+      "metric": "RMSE",
+      "mean": 14.496930161932504,
+      "std": 0.0502326818359443,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Amherst_3y / clf / raw 29 dims",
+      "method": "LightGBM (raw)",
+      "metric": "bal_acc",
+      "mean": 0.7945912660785428,
+      "std": 0.0021868038455991,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Amherst_3y / clf / best reduced",
+      "method": "PCA d=15 + LightGBM",
+      "metric": "bal_acc",
+      "mean": 0.8061368633758038,
+      "std": 0.002286279107744,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Amherst_3y / reg / raw 36 dims",
+      "method": "LightGBM (raw)",
+      "metric": "RMSE",
+      "mean": 16.419779835172516,
+      "std": 0.0427627029880518,
+      "extra": ""
+    },
+    {
+      "problem": "P3 dimension reduction",
+      "setting": "Amherst_3y / reg / best reduced",
+      "method": "VAE d=15 + LightGBM",
+      "metric": "RMSE",
+      "mean": 17.610466693998834,
+      "std": 0.124926938866631,
+      "extra": ""
+    },
+    {
+      "problem": "P4 semi-supervised",
+      "setting": "Amherst_3y / clf / 10% labels",
+      "method": "Self-training LightGBM vs LightGBM",
+      "metric": "gain (macro-F1)",
+      "mean": 0.0120745981148282,
+      "std": 0.0042726988135476,
+      "extra": "positive = SSL better"
+    },
+    {
+      "problem": "P4 semi-supervised",
+      "setting": "Amherst_3y / reg / 10% labels",
+      "method": "Self-training LightGBM vs LightGBM",
+      "metric": "gain (-nRMSE)",
+      "mean": 0.004305884103114,
+      "std": 0.0008932728631754,
+      "extra": "positive = SSL better"
+    },
+    {
+      "problem": "P4 semi-supervised",
+      "setting": "Davis_6y / clf / 10% labels",
+      "method": "Self-training LightGBM vs LightGBM",
+      "metric": "gain (macro-F1)",
+      "mean": 0.0083780889198919,
+      "std": 0.0064965982800292,
+      "extra": "positive = SSL better"
+    },
+    {
+      "problem": "P4 semi-supervised",
+      "setting": "Davis_6y / reg / 10% labels",
+      "method": "Self-training LightGBM vs LightGBM",
+      "metric": "gain (-nRMSE)",
+      "mean": -2.748195425869108e-06,
+      "std": 0.000439530386468,
+      "extra": "positive = SSL better"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Amherst_3y / k=10",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 26.99164074756891,
+      "std": 2.1613232585822275,
+      "extra": "gain vs few-shot=2.78 kW, vs zero-shot=1.31 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Amherst_3y / k=50",
+      "method": "Linear recalibration",
+      "metric": "RMSE_kW",
+      "mean": 22.432146250962045,
+      "std": 0.4681384665066142,
+      "extra": "gain vs few-shot=3.16 kW, vs zero-shot=5.87 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Amherst_3y / k=100",
+      "method": "Fine-tune MLP (head)",
+      "metric": "RMSE_kW",
+      "mean": 21.894438812303022,
+      "std": 0.1669823554825194,
+      "extra": "gain vs few-shot=1.86 kW, vs zero-shot=6.41 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Amherst_3y / k=500",
+      "method": "Fine-tune MLP (all)",
+      "metric": "RMSE_kW",
+      "mean": 21.005328261040827,
+      "std": 0.1666346318443505,
+      "extra": "gain vs few-shot=0.70 kW, vs zero-shot=7.30 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Amherst_3y / k=all",
+      "method": "CORAL + pooled",
+      "metric": "RMSE_kW",
+      "mean": 20.38289526227956,
+      "std": 0.0744102538311469,
+      "extra": "gain vs few-shot=0.18 kW, vs zero-shot=7.92 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Huron_3y / k=10",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 5.499131360393863,
+      "std": 1.1329792363902549,
+      "extra": "gain vs few-shot=1.67 kW, vs zero-shot=1.41 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Huron_3y / k=50",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 4.243660863474602,
+      "std": 0.2170761047699375,
+      "extra": "gain vs few-shot=0.47 kW, vs zero-shot=2.66 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Huron_3y / k=100",
+      "method": "Fine-tune MLP (all)",
+      "metric": "RMSE_kW",
+      "mean": 3.8254449917429465,
+      "std": 0.0222151917020606,
+      "extra": "gain vs few-shot=0.22 kW, vs zero-shot=3.08 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Huron_3y / k=500",
+      "method": "Residual stacking",
+      "metric": "RMSE_kW",
+      "mean": 3.4806274560606454,
+      "std": 0.0362325813426299,
+      "extra": "gain vs few-shot=0.10 kW, vs zero-shot=3.43 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> Huron_3y / k=all",
+      "method": "Pooled + upweighted",
+      "metric": "RMSE_kW",
+      "mean": 3.149225976507409,
+      "std": 7.903612533931955e-05,
+      "extra": "gain vs few-shot=-0.00 kW, vs zero-shot=3.76 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> SantaBarbara_3y / k=10",
+      "method": "Fine-tune MLP (all)",
+      "metric": "RMSE_kW",
+      "mean": 10.476078524414085,
+      "std": 0.9538226182334012,
+      "extra": "gain vs few-shot=1.06 kW, vs zero-shot=1.46 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> SantaBarbara_3y / k=50",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 9.539432752152738,
+      "std": 0.0745602872816041,
+      "extra": "gain vs few-shot=1.69 kW, vs zero-shot=2.40 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> SantaBarbara_3y / k=100",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 9.1083706847027,
+      "std": 0.2381943671832974,
+      "extra": "gain vs few-shot=0.96 kW, vs zero-shot=2.83 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> SantaBarbara_3y / k=500",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 8.438316745106468,
+      "std": 0.0844452645100008,
+      "extra": "gain vs few-shot=0.59 kW, vs zero-shot=3.50 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> SantaBarbara_3y / k=all",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 8.126878431961137,
+      "std": 0.0171886973099271,
+      "extra": "gain vs few-shot=0.45 kW, vs zero-shot=3.81 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> LaJolla_3y / k=10",
+      "method": "Linear recalibration",
+      "metric": "RMSE_kW",
+      "mean": 8.011173360707971,
+      "std": 0.4760538809186794,
+      "extra": "gain vs few-shot=3.17 kW, vs zero-shot=0.86 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> LaJolla_3y / k=50",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 6.884610713559327,
+      "std": 0.3109060893386131,
+      "extra": "gain vs few-shot=0.48 kW, vs zero-shot=1.99 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> LaJolla_3y / k=100",
+      "method": "Fine-tune MLP (all)",
+      "metric": "RMSE_kW",
+      "mean": 6.472172717200688,
+      "std": 0.627436982041022,
+      "extra": "gain vs few-shot=0.38 kW, vs zero-shot=2.40 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> LaJolla_3y / k=500",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 5.803797345323278,
+      "std": 0.0674044717894612,
+      "extra": "gain vs few-shot=0.38 kW, vs zero-shot=3.07 kW"
+    },
+    {
+      "problem": "P5 transfer",
+      "setting": "Davis6y -> LaJolla_3y / k=all",
+      "method": "LightGBM warm-start",
+      "metric": "RMSE_kW",
+      "mean": 5.378672970382397,
+      "std": 0.0071685991767481,
+      "extra": "gain vs few-shot=0.15 kW, vs zero-shot=3.50 kW"
+    }
+  ]
+}

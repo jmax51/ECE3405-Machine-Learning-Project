@@ -1,0 +1,86 @@
+source models seed 0: 11s
+source models seed 1: 8s
+source models seed 2: 7s
+Amherst_3y seed 0 k=10 3s
+Amherst_3y seed 0 k=50 3s
+Amherst_3y seed 0 k=100 3s
+Amherst_3y seed 0 k=500 8s
+Amherst_3y seed 0 k=all 39s
+Amherst_3y seed 1 k=10 3s
+Amherst_3y seed 1 k=50 4s
+Amherst_3y seed 1 k=100 4s
+Amherst_3y seed 1 k=500 5s
+Amherst_3y seed 1 k=all 41s
+Amherst_3y seed 2 k=10 3s
+Amherst_3y seed 2 k=50 3s
+Amherst_3y seed 2 k=100 3s
+Amherst_3y seed 2 k=500 4s
+Amherst_3y seed 2 k=all 53s
+Huron_3y seed 0 k=10 2s
+Huron_3y seed 0 k=50 3s
+Huron_3y seed 0 k=100 3s
+Huron_3y seed 0 k=500 4s
+Huron_3y seed 0 k=all 17s
+Huron_3y seed 1 k=10 3s
+Huron_3y seed 1 k=50 3s
+Huron_3y seed 1 k=100 3s
+Huron_3y seed 1 k=500 5s
+Huron_3y seed 1 k=all 23s
+Huron_3y seed 2 k=10 2s
+Huron_3y seed 2 k=50 2s
+Huron_3y seed 2 k=100 3s
+Huron_3y seed 2 k=500 4s
+Huron_3y seed 2 k=all 20s
+SantaBarbara_3y seed 0 k=10 3s
+SantaBarbara_3y seed 0 k=50 3s
+SantaBarbara_3y seed 0 k=100 3s
+SantaBarbara_3y seed 0 k=500 4s
+SantaBarbara_3y seed 0 k=all 47s
+SantaBarbara_3y seed 1 k=10 3s
+SantaBarbara_3y seed 1 k=50 3s
+SantaBarbara_3y seed 1 k=100 3s
+SantaBarbara_3y seed 1 k=500 6s
+SantaBarbara_3y seed 1 k=all 45s
+SantaBarbara_3y seed 2 k=10 3s
+SantaBarbara_3y seed 2 k=50 3s
+SantaBarbara_3y seed 2 k=100 4s
+SantaBarbara_3y seed 2 k=500 5s
+SantaBarbara_3y seed 2 k=all 55s
+LaJolla_3y seed 0 k=10 3s
+LaJolla_3y seed 0 k=50 3s
+LaJolla_3y seed 0 k=100 3s
+LaJolla_3y seed 0 k=500 6s
+LaJolla_3y seed 0 k=all 27s
+LaJolla_3y seed 1 k=10 3s
+LaJolla_3y seed 1 k=50 3s
+LaJolla_3y seed 1 k=100 3s
+LaJolla_3y seed 1 k=500 4s
+LaJolla_3y seed 1 k=all 29s
+LaJolla_3y seed 2 k=10 3s
+LaJolla_3y seed 2 k=50 3s
+LaJolla_3y seed 2 k=100 3s
+LaJolla_3y seed 2 k=500 4s
+LaJolla_3y seed 2 k=all 22s
+             target    k  ... gain_vs_zeroshot_kW nRMSE_transfer
+0        Amherst_3y   10  ...               1.312          0.204
+1        Amherst_3y   50  ...               5.872          0.170
+2        Amherst_3y  100  ...               6.410          0.166
+3        Amherst_3y  500  ...               7.299          0.159
+4        Amherst_3y  all  ...               7.921          0.154
+5          Huron_3y   10  ...               1.409          0.072
+6          Huron_3y   50  ...               2.664          0.055
+7          Huron_3y  100  ...               3.082          0.050
+8          Huron_3y  500  ...               3.427          0.045
+9          Huron_3y  all  ...               3.758          0.041
+10  SantaBarbara_3y   10  ...               1.463          0.137
+11  SantaBarbara_3y   50  ...               2.400          0.125
+12  SantaBarbara_3y  100  ...               2.831          0.119
+13  SantaBarbara_3y  500  ...               3.501          0.111
+14  SantaBarbara_3y  all  ...               3.813          0.107
+15       LaJolla_3y   10  ...               0.864          0.111
+16       LaJolla_3y   50  ...               1.990          0.095
+17       LaJolla_3y  100  ...               2.403          0.089
+18       LaJolla_3y  500  ...               3.071          0.080
+19       LaJolla_3y  all  ...               3.496          0.074
+
+[20 rows x 8 columns]
